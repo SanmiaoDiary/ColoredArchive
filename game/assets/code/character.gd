@@ -55,7 +55,7 @@ func state_machine():#状态机函数管理所有的状态
 	else:#如果状态为没有移动
 		standby()#待机
 		
-func _input(event):#自动根据输入更改字典里面的状态
+func _unhandled_input(event):#自动根据输入更改字典里面的状态
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:#如果按下了鼠标左键
 		print("ColoredArchive[DEBUG] clicked, mouse_in_character = " + str(mouse_in_character))
 		print("ColoredArchive[DEBUG] global_mouse_position = " + str(get_global_mouse_position()))
