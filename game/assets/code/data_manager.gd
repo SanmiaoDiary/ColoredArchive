@@ -24,36 +24,43 @@ var all_characters = {#储存所有角色信息的字典
 var all_strategic_deployment = {#保存所有的战略配备的字典
 	"ColoredArchive.reinforcements":{#键格式：这个战略配备的拥有者（原版ColoredArchive或者其他mod的名称）.战略配备名称
 		"name":"reinforcements",#呼叫增援
+		"class":"reinforcements",#战略配备的类别 reinforcements 增援 defensive 防御性 aggressive 攻击性 equipment 装备
 		"cd":160,
 		"icon":"res://assets/images/reinforcements.png"
 	},
 	"ColoredArchive.resupply":{
 		"name":"resupply",#呼叫补给
+		"class":"resupply",
 		"cd":160,
 		"icon":"res://assets/images/reinforcements.png"
 	},
 	"ColoredArchive.mg-43":{
 		"name":"mg-43",#机枪
+		"class":"equipment",
 		"cd":160,
 		"icon":"res://assets/images/reinforcements.png"
 	},
 	"ColoredArchive.fast_resupply":{
 		"name":"fast_resupply",
+		"class":"resupply",
 		"cd":90,
 		"icon":"res://assets/images/reinforcements.png"
 	},#快速补给
 	"ColoredArchive.mk-2":{
 		"name":"mk-2",
+		"class":"defensive",
 		"cd":90,
 		"icon":"res://assets/images/reinforcements.png"
 	},
 	"ColoredArchive.L118":{
 		"name":"L118",
+		"class":"aggressive",
 		"cd":90,
 		"icon":"res://assets/images/reinforcements.png"
 	},#
 	"ColoredArchive.saturation bombardment":{#地毯式炮击
 		"name":"saturation bombardment",
+		"class":"aggressive",
 		"cd":560,
 		"icon":"res://assets/images/reinforcements.png"
 	}

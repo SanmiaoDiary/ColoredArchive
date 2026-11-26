@@ -71,3 +71,17 @@ func _on_window_size_changed():
 		tween.kill()
 	window_hight = get_viewport().get_visible_rect().size.y#重新获取窗口的高
 	size=Vector2(120,window_hight) 
+
+@export var setting_panel:Panel#定义设置面板节点
+
+
+enum setting_panel_state{open,opening,close,closing}#设置面板的状态枚举
+var _state:setting_panel_state = close#设置面板的状态
+var _tween:Tween#设置面板的tween动画
+func open_setting_panel():#打开战略配备设置面板
+	if _state == setting_panel_state.open or _state == setting_panel_state.opening:#如果面板已经打开了就什么也不干
+		return
+	setting_panel.show_panel()#调用设置面板的函数让它自己打开面板
+
+func close_setting_panel():#关闭战略配备设置面板
+	setting_panel.hide_panel()#调用设置面板的函数让它自己关闭面板

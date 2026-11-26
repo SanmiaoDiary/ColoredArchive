@@ -1,5 +1,8 @@
 #战略配备按钮的脚本
 extends TextureButton
+
+var parent_node = get_parent()#获取父节点
+
 #----定义战略配备按钮类----
 class strategic_deployment_buttons extends TextureButton:#控制实例的类
 	var manager#管理器节点的名称
@@ -139,7 +142,6 @@ func control_button_only_one_can_select(buttonid):#控制按钮同时只能按�
 	else:#如果这个按钮就是现在这个被按下的按钮就让它取消选中
 		for key in all_strategic_deployment_dict:#找到这个按钮
 			all_strategic_deployment_dict[key].cancel_select()#取消选中这个按钮
-		
 		
 func _ready() -> void:
 	visible = false#设置可见性为否，隐藏本体
