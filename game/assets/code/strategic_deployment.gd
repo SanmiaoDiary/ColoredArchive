@@ -13,8 +13,8 @@ var will_show_strategic_deployment = []#将要展示的战略配备
 
 var cost = 30000 #任务预算
 
-signal strategic_deployment_is_open#战略配备选择面板被打开的信号
-signal strategic_deployment_is_close#战略配备选择面板被关闭的信号
+signal strategic_deployment_panel_is_open #战略配备选择面板被打开的信号
+signal strategic_deployment_panel_is_close #战略配备选择面板被关闭的信号
 
 func _ready() -> void:
 	window_hight = get_viewport().get_visible_rect().size.y#获取窗口的高
@@ -41,7 +41,7 @@ func show_all_strategic_deployment():#显示战略配备面板
 	else:
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
-		strategic_deployment_is_open.emit()#发射战略配备面板被打开的信号
+		strategic_deployment_panel_is_open.emit()#发射战略配备面板被打开的信号
 		visible = true#显示面板
 		tween = create_tween()#创建动画
 		#播放动画
@@ -57,31 +57,27 @@ func hide_all_strategic_deployment():#隐藏战略配备面板
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
 		tween = create_tween()#创建动画
-		strategic_deployment_is_close.emit()#发射战略配备面板被关闭的信号
+		strategic_deployment_panel_is_close.emit()#发射战略配备面板被关闭的信号
 		#播放动画
 		tween.tween_property(self,"position",init_position,0.1)\
 			.set_trans(Tween.TRANS_QUAD)\
 			.set_ease(Tween.EASE_IN)
 		
-		is_all_strategic_deployment_show = false
+		is_all_strategic_deployment_show = false#设置面板是否显示为false
 		tween.tween_callback(func(): visible = false)# 在动画链最后执行隐藏
 	
-func _on_window_size_changed():
+func _on_window_size_changed():#窗口大小改变时重新设置面板的大小
 	if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复(防止玩家在窗口大小改变时打开/关闭战略配备面板导致鬼畜)
 		tween.kill()
 	window_hight = get_viewport().get_visible_rect().size.y#重新获取窗口的高
 	size=Vector2(120,window_hight) 
 
-@export var setting_panel:Panel#定义设置面板节点
 
+#处理按键按下事件
+signal strategic_deployment_button_down(button_id:String,button_class:String) #战略配备按钮被按下的信号
+signal strategic_deployment_button_cancel_down #战略配备按钮被取消按下的信号
+func button_down(button_id,button_class):#按键按下时，显示对应的按键
+	strategic_deployment_button_down.emit(button_id,button_class)#发射信号
 
-enum setting_panel_state{open,opening,close,closing}#设置面板的状态枚举
-var _state:setting_panel_state = close#设置面板的状态
-var _tween:Tween#设置面板的tween动画
-func open_setting_panel():#打开战略配备设置面板
-	if _state == setting_panel_state.open or _state == setting_panel_state.opening:#如果面板已经打开了就什么也不干
-		return
-	setting_panel.show_panel()#调用设置面板的函数让它自己打开面板
-
-func close_setting_panel():#关闭战略配备设置面板
-	setting_panel.hide_panel()#调用设置面板的函数让它自己关闭面板
+func button_cancel_down():#按键取消按下时，显示对应的按键
+	strategic_deployment_button_cancel_down.emit()#发射信号

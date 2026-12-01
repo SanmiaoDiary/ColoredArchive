@@ -3,7 +3,7 @@
 [![三苗日记](https://img.shields.io/badge/bilibili-三苗日记-green?labelColor=blue&logo=bilibili&logoColor=white)](https://space.bilibili.com/670231840) [![三苗工作室](https://img.shields.io/badge/bilibili-三苗工作室-green?labelColor=blue&logo=bilibili&logoColor=white)](https://space.bilibili.com/3546811660765681) 
 游戏中文名：彩色档案  
 游戏英文名：ColoredArchive  
-游戏缩写：CA
+游戏缩写：CA  
 ***注意！注意！注意！***:项目正处于早期开发阶段，不代表最终品质
 ## 2.0 项目介绍
 这是一个使用godot&GDscript进行开发的2d像素风RTT游戏

@@ -52,10 +52,11 @@ offset_bottom = 1200.0
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ypxfr")
 
-[node name="strategic deployment setting" parent="overlapping display" unique_id=766296212 instance=ExtResource("10_l33ta")]
+[node name="strategic deployment setting" parent="overlapping display" unique_id=766296212 node_paths=PackedStringArray("strategic_deployment_panel_node") instance=ExtResource("10_l33ta")]
 visible = false
 offset_right = 2040.0
 mouse_filter = 1
+strategic_deployment_panel_node = NodePath("../strategic deployment")
 
 [node name="test HUD" parent="overlapping display" unique_id=1691194292 instance=ExtResource("10_bhk2f")]
 visible = false
@@ -66,5 +67,3 @@ offset_bottom = 100.0
 mouse_filter = 1
 
 [connection signal="start_a_game" from="." to="overlapping display/HUD" method="_on_main_start_a_game"]
-[connection signal="strategic_deployment_is_close" from="overlapping display/strategic deployment" to="overlapping display/HUD" method="_on_strategic_deployment_strategic_deployment_is_close"]
-[connection signal="strategic_deployment_is_open" from="overlapping display/strategic deployment" to="overlapping display/HUD" method="_on_strategic_deployment_strategic_deployment_is_open"]

@@ -3,6 +3,8 @@ extends TextureButton
 
 var parent_node = get_parent()#获取父节点
 
+@export var strategic_deployment_panel_node:Panel#获取战略配备面板节点
+
 #----定义战略配备按钮类----
 class strategic_deployment_buttons extends TextureButton:#控制实例的类
 	var manager#管理器节点的名称
@@ -14,15 +16,19 @@ class strategic_deployment_buttons extends TextureButton:#控制实例的类
 	var init_position:Vector2#按钮初始位置
 	var showed_position:Vector2#按钮运动后的位置
 	
+	var strategic_deployment_panel_node#战略配备面板节点
 	var strategic_deployment_name#战略配备名称
+	var strategic_deployment_class#战略配备类型
 	var cd#冷却时间
 	var icon#图标
 	var id#战略配备id
 	
-	func _init(manager,id,name,cd,button_position,button_icon) -> void:#初始化示例
+	func _init(strategic_deployment_panel_node,manager,id,name,strategic_deployment_class,cd,button_position,button_icon) -> void:#初始化示例
+		self.strategic_deployment_panel_node=strategic_deployment_panel_node
 		self.manager=manager#赋值管理器
 		self.id=id#赋值id
 		strategic_deployment_name=name#赋值名称
+		self.strategic_deployment_class=strategic_deployment_class#赋值类型
 		self.cd=cd#赋值cd
 		init_position=button_position#设置按钮初始位置防止重叠
 		showed_position = init_position + Vector2(10,0)#设置按钮运动后的位置
@@ -57,6 +63,7 @@ class strategic_deployment_buttons extends TextureButton:#控制实例的类
 			tween.tween_property(self,"position",showed_position,0.1)\
 				.set_trans(Tween.TRANS_QUAD)\
 				.set_ease(Tween.EASE_OUT)
+			strategic_deployment_panel_node.button_down(id,strategic_deployment_class)#告诉战略配备面板按钮被按下了
 			select_mode = true#设置按钮现在被选中了
 			
 	func cancel_select():#取消选中时
@@ -71,6 +78,7 @@ class strategic_deployment_buttons extends TextureButton:#控制实例的类
 			tween.tween_property(self,"position",init_position,0.1)\
 				.set_trans(Tween.TRANS_QUAD)\
 				.set_ease(Tween.EASE_OUT)
+			strategic_deployment_panel_node.button_cancel_down()#告诉战略配备面板按钮被取消按下了
 			select_mode = false#设置按钮现在没有被选中了
 
 	func _on_pressed() -> void:#处理按钮选中相关事件的函数(已连接到信号pressed)
@@ -109,9 +117,11 @@ func create_button():#创建所有的按钮
 		strategic_deployment_data=all_strategic_deployment[key]#获取当前这个战略配备的信息
 		button_position=Vector2(0,10)#计算按钮位置
 		new_button=strategic_deployment_buttons.new(
+			strategic_deployment_panel_node,
 			self,
 			strategic_deployment_id,
 			strategic_deployment_data["name"],
+			strategic_deployment_data["class"],
 			strategic_deployment_data["cd"],
 			button_position,
 			strategic_deployment_data["icon"]
@@ -142,6 +152,7 @@ func control_button_only_one_can_select(buttonid):#控制按钮同时只能按�
 	else:#如果这个按钮就是现在这个被按下的按钮就让它取消选中
 		for key in all_strategic_deployment_dict:#找到这个按钮
 			all_strategic_deployment_dict[key].cancel_select()#取消选中这个按钮
+			now_beselect=null#现在没有按钮被选中了
 		
 func _ready() -> void:
 	visible = false#设置可见性为否，隐藏本体

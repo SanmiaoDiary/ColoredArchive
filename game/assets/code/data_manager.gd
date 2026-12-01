@@ -24,7 +24,7 @@ var all_characters = {#储存所有角色信息的字典
 var all_strategic_deployment = {#保存所有的战略配备的字典
 	"ColoredArchive.reinforcements":{#键格式：这个战略配备的拥有者（原版ColoredArchive或者其他mod的名称）.战略配备名称
 		"name":"reinforcements",#呼叫增援
-		"class":"reinforcements",#战略配备的类别 reinforcements 增援 defensive 防御性 aggressive 攻击性 equipment 装备
+		"class":"reinforcements",#战略配备的类别 reinforcements 增援  resupply 补给 defensive 防御性 aggressive 攻击性 equipment 装备
 		"cd":160,
 		"icon":"res://assets/images/reinforcements.png"
 	},

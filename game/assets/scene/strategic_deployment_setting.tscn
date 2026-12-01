@@ -7,12 +7,17 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6yfq"]
 bg_color = Color(0.6, 0.6, 0.6, 0.49803922)
 
-[node name="strategic deployment setting" type="Panel" unique_id=798432300]
+[node name="strategic deployment setting" type="Panel" unique_id=798432300 node_paths=PackedStringArray("reinforcements_template_node", "resupply_template_node", "equipment_template_node", "defensive_template_node", "aggressive_template_node")]
 offset_left = 1920.0
-offset_right = 2117.0
+offset_right = 2120.0
 offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_eetp5")
 script = ExtResource("1_eetp5")
+reinforcements_template_node = NodePath("reinforcements template")
+resupply_template_node = NodePath("resupply template")
+equipment_template_node = NodePath("equipment template")
+defensive_template_node = NodePath("defensive template")
+aggressive_template_node = NodePath("aggressive template")
 
 [node name="title" type="Label" parent="." unique_id=1323007094]
 layout_mode = 0
@@ -57,6 +62,20 @@ offset_bottom = 1201.8254
 theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfq")
 
 [node name="equipment template" type="Panel" parent="." unique_id=2119154910]
+layout_mode = 0
+offset_top = 70.0
+offset_right = 198.0
+offset_bottom = 1201.8254
+theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfq")
+
+[node name="defensive template" type="Panel" parent="." unique_id=1990112639]
+layout_mode = 0
+offset_top = 70.0
+offset_right = 198.0
+offset_bottom = 1201.8254
+theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfq")
+
+[node name="aggressive template" type="Panel" parent="." unique_id=695774385]
 layout_mode = 0
 offset_top = 70.0
 offset_right = 198.0
