@@ -1,6 +1,6 @@
 extends Node2D
 
-signal start_a_game#定义开始游戏的信号
+signal start_a_game #定义开始游戏的信号
 
 var all_map = ["grass"]#游戏里面允许拥有的所有的地图
 

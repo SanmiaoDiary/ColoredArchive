@@ -16,7 +16,8 @@ vertices = PackedVector2Array(5207, 3095.9922, 9, 3095, 10, 10, 5207, 10)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, -1, 3105, 5217, 3106, 5217, 0)])
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypxfr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqe2e"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5254902)
 
 [node name="main" type="Node2D" unique_id=1852118177]
 script = ExtResource("1_tb8ar")
@@ -50,7 +51,7 @@ mouse_filter = 1
 visible = false
 offset_bottom = 1200.0
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxEmpty_ypxfr")
+theme_override_styles/panel = SubResource("StyleBoxFlat_yqe2e")
 
 [node name="strategic deployment setting" parent="overlapping display" unique_id=766296212 node_paths=PackedStringArray("strategic_deployment_panel_node") instance=ExtResource("10_l33ta")]
 visible = false
