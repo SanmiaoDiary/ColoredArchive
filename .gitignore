@@ -13,6 +13,7 @@ back_up/
 .godot/
 .vscode/
 .codebuddy/
+.zcode/
 
 # 备份/编辑器临时文件
 *.bak
