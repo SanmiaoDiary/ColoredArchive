@@ -13,6 +13,7 @@ back_up/
 .godot/
 .vscode/
 .codebuddy/
+.zcode/
 
 # 备份/编辑器临时文件
 *.bak
@@ -22,7 +23,6 @@ back_up/
 *.tmp
 *.import
 *.editorconfig
-*.cfg
 
 # 自动推送脚本
 push_all.bat
@@ -32,3 +32,6 @@ push_all.bat
 *.ffs_db
 *ffs_gui
 *.ffs_lock
+
+# Photoshop 源文件（保留本地备份，不入库）
+project_file/psds/

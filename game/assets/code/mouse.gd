@@ -10,6 +10,12 @@ var window_hight#窗口的高
 var mouse_style#鼠标样式
 var selectable=false#当前鼠标指向的项目可否被点击，默认为否
 
+enum MouseStyle{#鼠标状态
+	Normal,#正常
+	SelectCharacter,#角色选择
+	StrategicDeploymentSetting,#战略配备设置
+}
+
 func set_mouse_icon():#设置鼠标图标的函数
 	window_hight = get_viewport().get_visible_rect().size.y#获取窗口的高
 	if selectable:
@@ -44,3 +50,6 @@ func mouse_can_click() -> void:#如果这个项目可以被点击时调用
 func mouse_can_not_click() -> void:#如果这个项目不能再被点击时调用
 	selectable=false#设置鼠标为不可点击
 	set_mouse_icon()#重新设置鼠标图标
+
+func set_mouse_style(style:MouseStyle) -> void:#设置鼠标样式
+	mouse_style=style

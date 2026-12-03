@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cjepecfg5gay" path="res://assets/code/strategic_deployment_button.gd" id="5_lsml7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_usbyn"]
-draw_center = false
+bg_color = Color(0.6, 0.6, 0.6, 0.50980395)
 
 [node name="strategic deployment" type="Panel" unique_id=1854591036]
 offset_left = -120.0
@@ -29,17 +29,17 @@ vertical_alignment = 1
 layout_mode = 1
 offset_left = 2.846962
 offset_top = 43.923004
-offset_right = 107.84696
+offset_right = 108.84696
 offset_bottom = 73.52298
 theme_override_styles/normal = ExtResource("3_usbyn")
 text = "任务预算:3000"
 
 [node name="strategic deployment button" type="TextureButton" parent="." unique_id=1882292333 node_paths=PackedStringArray("strategic_deployment_panel_node")]
 layout_mode = 0
-offset_left = 18.19046
-offset_top = 80.17169
-offset_right = 82.19046
-offset_bottom = 144.17169
+offset_left = 24.790436
+offset_top = 78.70502
+offset_right = 88.790436
+offset_bottom = 142.70502
 texture_normal = ExtResource("2_uif81")
 texture_pressed = ExtResource("2_uif81")
 texture_hover = ExtResource("2_uif81")
@@ -50,10 +50,11 @@ strategic_deployment_panel_node = NodePath("..")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=55596053]
 layout_mode = 0
-offset_left = 18.19046
-offset_top = 80.17169
-offset_right = 94.003296
-offset_bottom = 1200.0889
+offset_left = 24.790436
+offset_top = 78.70502
+offset_right = 91.06995
+offset_bottom = 1198.6223
+horizontal_scroll_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=1725786020]
 layout_mode = 2

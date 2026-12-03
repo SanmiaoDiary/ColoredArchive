@@ -22,8 +22,8 @@ config/icon="uid://h7hnumedcikg"
 
 [autoload]
 
-Mouse="*res://assets/code/mouse.gd"
 DataManager="*res://assets/code/data_manager.gd"
+Mouse="*res://assets/code/mouse.gd"
 ModLoaderWater="*uid://dfwfii1btip8t"
 TerminalManager="*uid://btspk6g46kuye"
 
