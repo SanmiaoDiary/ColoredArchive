@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bqgk1opedm6x1"]
+
+[ext_resource type="Script" uid="uid://u4077fqq5ppy" path="res://assets/code/polymorphic_selection_button.gd" id="1_ql5ag"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hkymn"]
+bg_color = Color(0.33412254, 0.33412242, 0.3341224, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0daik"]
+bg_color = Color(0.23712802, 0.64889944, 0.8563808, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Panel" type="Panel" unique_id=91490588 node_paths=PackedStringArray("slider", "button_container")]
+offset_right = 300.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hkymn")
+script = ExtResource("1_ql5ag")
+slider = NodePath("Panel")
+button_container = NodePath("HBoxContainer")
+
+[node name="Panel" type="Panel" parent="." unique_id=666089271]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0daik")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=409659914]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 31.0
+theme_override_constants/separation = 0

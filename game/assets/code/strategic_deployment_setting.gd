@@ -1,6 +1,7 @@
 extends Panel
 
 @export var strategic_deployment_panel_node:Panel #战略配备节点
+@export var polymorphic_selection_button_node:Panel #多态选择按钮节点
 
 @onready var tween:Tween = null#初始化tween
 
@@ -79,6 +80,7 @@ func show_panel(button_id:String,panel_class:String):#显示面板
 	if not strategic_deployment_panel_node_is_open:#如果战略配备面板没有打开就返回
 		return
 	else:
+		polymorphic_selection_button_node.create_button(2,["行进","空投"])
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
 		panel_type=PanelType.opening#设置面板状态为打开中

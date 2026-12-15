@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://1i10tmwjxp7a" path="res://assets/code/strategic_deployment_setting.gd" id="1_eetp5"]
 [ext_resource type="FontFile" uid="uid://4mglvs4517m" path="res://assets/fonts/Minecraft AE(支持中文).ttf" id="2_t6yfq"]
-[ext_resource type="Texture2D" uid="uid://ctc2c52rvtwge" path="res://assets/images/cat.png" id="3_1xe7x"]
+[ext_resource type="Texture2D" uid="uid://to5k8rlk1itt" path="res://assets/images/cat_icon.png" id="3_1xe7x"]
+[ext_resource type="PackedScene" uid="uid://bqgk1opedm6x1" path="res://assets/scene/polymorphic_selection_button.tscn" id="3_vaugu"]
+[ext_resource type="Texture2D" uid="uid://bft3k2o5jclm1" path="res://assets/images/redeployable_icon.png" id="4_r3sv0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eetp5"]
 bg_color = Color(0.6, 0.6, 0.6, 0.49803922)
@@ -32,14 +34,16 @@ offset_left = 12.0
 offset_top = 12.0
 offset_right = 81.0
 offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("2_t6yfq")
 text = "战略配备配置"
 
 [node name="need cost" type="Label" parent="." unique_id=494860169]
 layout_mode = 0
-offset_left = 239.0
+offset_left = 123.0
 offset_top = 12.0
-offset_right = 388.0
+offset_right = 387.0
 offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("2_t6yfq")
 text = "任务预算需求：2000"
 
 [node name="reinforcements template" type="Panel" parent="." unique_id=1351846938]
@@ -49,26 +53,34 @@ offset_right = 400.0
 offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfq")
 
-[node name="TextureButton" type="TextureButton" parent="reinforcements template" unique_id=71015864]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 31.0
+[node name="reinforcement text Label" type="Label" parent="reinforcements template" unique_id=51471399]
+layout_mode = 1
+offset_left = 14.0
+offset_top = -6.0
+offset_right = 54.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("2_t6yfq")
+text = "增援"
 
-[node name="Label" type="Label" parent="reinforcements template" unique_id=51471399]
+[node name="Label2" type="Label" parent="reinforcements template" unique_id=1981850051]
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 31.0
+offset_left = 14.0
+offset_top = 23.0
+offset_right = 94.0
+offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("2_t6yfq")
+text = "投送方式："
 
-[node name="Label2" type="Label" parent="reinforcements template" unique_id=812820857]
+[node name="Polymorphic Selection Button" parent="reinforcements template" unique_id=91490588 instance=ExtResource("3_vaugu")]
 layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 31.0
+offset_left = 94.0
+offset_top = 17.0
+offset_right = 394.0
+offset_bottom = 47.0
 
 [node name="TabContainer" type="TabContainer" parent="reinforcements template" unique_id=1241677348]
 layout_mode = 0
+offset_top = 57.0
 offset_right = 400.0
 offset_bottom = 1150.0
 theme = SubResource("Theme_eetp5")
@@ -89,21 +101,53 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_t6yfq")
 metadata/_tab_index = 0
 metadata/_tab_name = "步兵"
 
-[node name="FlowContainer" type="FlowContainer" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer" unique_id=293383494]
+[node name="MarginContainer" type="MarginContainer" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer" unique_id=1255939621]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="FlowContainer" type="FlowContainer" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/MarginContainer" unique_id=293383494]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/FlowContainer" unique_id=645440427]
+[node name="Control" type="Control" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/MarginContainer/FlowContainer" unique_id=1264925195]
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/FlowContainer/PanelContainer" unique_id=397465578]
-layout_mode = 2
-
-[node name="SpinBox" type="SpinBox" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/FlowContainer/PanelContainer/MarginContainer" unique_id=1350814767]
-layout_mode = 2
-
-[node name="character selection button" type="TextureButton" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/FlowContainer/PanelContainer/MarginContainer" unique_id=1154985137]
-layout_mode = 2
+[node name="character selection button" type="TextureButton" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/MarginContainer/FlowContainer/Control" unique_id=1154985137]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 60.0
 texture_normal = ExtResource("3_1xe7x")
+stretch_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/MarginContainer/FlowContainer/Control" unique_id=208907939]
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 1
+offset_top = 1.5258789e-05
+offset_right = 32.0
+offset_bottom = 32.000015
+tooltip_text = "多重部署：支持"
+tooltip_auto_translate_mode = 1
+texture = ExtResource("4_r3sv0")
+
+[node name="SpinBox" type="SpinBox" parent="reinforcements template/TabContainer/TabContainer/ScrollContainer/MarginContainer/FlowContainer/Control" unique_id=1350814767]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033333335
+anchor_top = 0.5833333
+anchor_right = 0.92
+anchor_bottom = 0.9966667
+offset_right = 13.299999
+offset_bottom = 6.199997
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme_override_constants/field_and_buttons_separation = -27
+theme_override_constants/buttons_width = 25
+metadata/_edit_use_anchors_ = true
 
 [node name="resupply template" type="Panel" parent="." unique_id=1878777698]
 visible = false
