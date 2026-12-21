@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bx1ajh8s32v3a"]
+
+[ext_resource type="Texture2D" uid="uid://t73f8udagpm6" path="res://assets/images/blue_ammo.png" id="1_otjr0"]
+[ext_resource type="Script" uid="uid://bbb64b1ga862f" path="res://assets/code/ammo.gd" id="1_ql45a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_otjr0"]
+radius = 25.0
+
+[node name="ammo" type="Area2D" unique_id=520474583]
+script = ExtResource("1_ql45a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455411898]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_otjr0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1299624258]
+texture = ExtResource("1_otjr0")

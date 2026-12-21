@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://wtb2rwlcb5aa" path="res://assets/code/character.gd" id="1_rhor0"]
 [ext_resource type="Texture2D" uid="uid://ctc2c52rvtwge" path="res://assets/images/cat.png" id="1_w4huj"]
 [ext_resource type="Texture2D" uid="uid://vkvbv80unjos" path="res://assets/images/character_selection_marker.png" id="1_x6quy"]
+[ext_resource type="PackedScene" uid="uid://b3u4f4v1ysos1" path="res://assets/scene/weapon.tscn" id="3_c5c3x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rhor0"]
 radius = 11.0
@@ -13,6 +14,8 @@ script = ExtResource("1_rhor0")
 
 [node name="character texture" type="Sprite2D" parent="." unique_id=550644787]
 texture = ExtResource("1_w4huj")
+
+[node name="weapon" parent="." unique_id=180377593 instance=ExtResource("3_c5c3x")]
 
 [node name="character collision" type="CollisionShape2D" parent="." unique_id=1061451827]
 shape = SubResource("CapsuleShape2D_rhor0")

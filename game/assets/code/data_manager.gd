@@ -1,5 +1,30 @@
 extends Node
 
+var language = "zh_CN"#默认语言为中文
+
+@onready var language_json#存储有对应翻译文本的字典
+
+var exe_dir = OS.get_executable_path().get_base_dir()#获取exe文件所在目录
+var language_dir = exe_dir.path_join("languages")#语言文件目录
+
+var zh_CN = {
+	"ColoredArchive.cat":{
+		"name":"小猫",
+	},
+	"ColoredArchive.Sunaookami Shiroko":{
+		"name":"砂狼白子",
+	},
+	"ColoredArchive.reinforcements":{
+		"name":"增援",
+	},
+	"ColoredArchive.resupply":{
+		"name":"补给",
+	},
+	"ColoredArchive.saturation bombardment":{
+		"name":"地毯式炮击",
+	}
+}
+
 var all_characters = {#储存所有角色信息的字典
 	"ColoredArchive.cat":{#角色的id，
 		"name":"cat",
@@ -20,6 +45,29 @@ var all_characters = {#储存所有角色信息的字典
 		"texture":"",
 		},
 	}
+
+var all_weapon = {#储存所有武器信息的字典
+	"ColoredArchive.SIG556":{
+		"name":"SIG556",#武器名称
+		"type":"assault_rifle",#武器类型 assault_rifle 突击步枪 sniper_rifle 狙击步枪 pistol 手枪
+		"use_ammo":"ColoredArchive.5.56*35mm",#使用的弹药
+		"speed":750,#射速
+		"reload_time":1.5,#装弹时间
+		"magazine_size":30,#弹夹容量
+		"icon":"",
+		"texture":"",
+	},
+}
+
+var all_ammo = {#储存所有弹药信息的字典
+	"ColoredArchive.5.56*35mm":{
+		"class":"live_ammunition",#弹药类型 live_ammunition 实弹 plasma 等离子
+		"damage":30,#伤害
+		"speed":15,#出膛速度
+		"range":300,#射程
+		"texture":"",
+	}
+}
 
 var all_strategic_deployment = {#保存所有的战略配备的字典
 	"ColoredArchive.reinforcements":{#键格式：这个战略配备的拥有者（原版ColoredArchive或者其他mod的名称）.战略配备名称
@@ -58,10 +106,20 @@ var all_strategic_deployment = {#保存所有的战略配备的字典
 		"cd":90,
 		"icon":"res://assets/images/reinforcements.png"
 	},#
-	"ColoredArchive.saturation bombardment":{#地毯式炮击
+	"ColoredArchive.saturation_bombardment":{#地毯式炮击
 		"name":"saturation bombardment",
 		"class":"aggressive",
 		"cd":560,
 		"icon":"res://assets/images/reinforcements.png"
 	}
 }
+
+func _ready():
+	var dir = DirAccess.dir_exists_absolute(language_dir)#打开语言文件目录
+	if dir != null:#如果语言文件目录存在
+		pass
+	else:
+		push_warning("ColoredArchive.datamanager[WARN]language dir not exist,create it")
+		var err = dir.make_dir_recursive_absolute(language_dir)#创建语言文件目录
+		if err != OK and err != ERR_ALREADY_EXISTS:#如果创建失败
+			push_error("ColoredArchive.datamanager[ERROR]failed to create language dir: %d" % err)

@@ -39,17 +39,17 @@ func _on_button_pressed(index: int) -> void:#当按钮被选中
 	tween.parallel().tween_property(slider, "size:x", button.size.x, 0.2)
 
 func create_button(button_quantity:int,show_text:Array=[1,2],width:int=300,height:int=30) -> void:#创建按钮
-	#检测列表合法性
+	#检测列表长度是否合法
 	if len(show_text) < button_quantity:
-		print("ColoredArchive.polymorphic_selection_button[ERROR]The length of the text list to be displayed is less than the number of buttons")
+		push_error("ColoredArchive.polymorphic_selection_button[ERROR]The length of the text list to be displayed is less than the number of buttons")
 		return
 	#检查宽度和高度是否合法
 	if width <= 0 or height <= 0:
-		print("ColoredArchive.polymorphic_selection_button[ERROR]The width and height must be greater than 0")
+		push_error("ColoredArchive.polymorphic_selection_button[ERROR]The width and height must be greater than 0")
 		return
 	#检查按钮数量是否合法
 	if button_quantity < 2:
-		print("ColoredArchive.polymorphic_selection_button[ERROR]The number of buttons must be greater than 2")
+		push_error("ColoredArchive.polymorphic_selection_button[ERROR]The number of buttons must be greater than 2")
 		return
 
 	# 初始化按钮容器，防止有之前的按钮残留

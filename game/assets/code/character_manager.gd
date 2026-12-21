@@ -44,7 +44,7 @@ func create_character(class_id:String,position:Vector2,scale:Vector2):#创建角
 
 		else:#如果角色不允许重复创建
 			if have_characters.has(class_id):#游戏里面现在有这个角色了吗？
-				print("ColoredArchive[ERROR] character " +class_id+" cannot be created repeatedly!")#打印错误
+				push_error("ColoredArchive[ERROR] character " +class_id+" cannot be created repeatedly!")#打印错误
 				return#如果有这个角色就返回
 			else:#如果还没有
 				new_character=CHARACTER_SCENE.instantiate()#实例化场景
@@ -60,7 +60,7 @@ func create_character(class_id:String,position:Vector2,scale:Vector2):#创建角
 				father_node.add_child.call_deferred(new_character)#把场景节点添加到节点树
 				have_characters[class_id]={class_id:new_character}#把实例字典保存在字典中方便管理
 	else:
-		print("ColoredArchive[ERROR] character " +class_id+" not found!")#打印错误
+		push_error("ColoredArchive[ERROR] character " +class_id+" not found!")#打印错误
 		return#返回
 	
 func found_character(id:String):#根据id寻找角色
@@ -70,11 +70,11 @@ func found_character(id:String):#根据id寻找角色
 			if not character_dic[id] == null:#这个实例是空的吗？
 				return {"class_id":character_class,"character":character_dic[id]}#返回正确的子字典名称和角色实例
 			else:#如果这个实例是空的
-				print("ColoredArchive[WRAN] character "+id+" value is null")#打印警告
+				push_warning("ColoredArchive[WRAN] character "+id+" value is null")#打印警告
 				return "character "+id+" value is null"
 		else:
 			continue#继续查找下一个字典
-	print("ColoredArchive[ERROR] character " +id+" not found in this game!")#如果遍历完字典也没有找到就报错
+	push_error("ColoredArchive[ERROR] character " +id+" not found in this game!")#如果遍历完字典也没有找到就报错
 	return "character " +id+" not found in this game!"
 
 func delete_character(id):#删除角色
@@ -87,7 +87,7 @@ func delete_character(id):#删除角色
 		character.queue_free()#安全的删除这个实例
 		have_characters[class_id].erase(id)#删除这个键值对
 	else:
-		print("ColoredArchive[ERROR] character " +id+" not found in this game!")#在这个战局里面没有找到这个角色
+		push_error("ColoredArchive[ERROR] character " +id+" not found in this game!")#在这个战局里面没有找到这个角色
 		return#返回
 	if have_characters[class_id].is_empty():#如果这个角色类字典里面没有角色了
 		have_characters.erase(class_id)#删除这个空字典

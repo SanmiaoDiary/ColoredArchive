@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b3u4f4v1ysos1"]
+
+[ext_resource type="Script" uid="uid://ctdgjvjwushoy" path="res://assets/code/weapon.gd" id="1_ieqq4"]
+[ext_resource type="PackedScene" uid="uid://bx1ajh8s32v3a" path="res://assets/scene/ammo.tscn" id="2_b7scl"]
+
+[sub_resource type="Gradient" id="Gradient_ieqq4"]
+colors = PackedColorArray(0.862809, 0.4371398, 0.0012981826, 1, 1, 0.94509804, 0.42745098, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hkymn"]
+gradient = SubResource("Gradient_ieqq4")
+width = 1
+height = 1
+fill_from = Vector2(0.34757835, 0.8945869)
+fill_to = Vector2(0.8917379, 0.2905983)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0daik"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 35.0
+initial_velocity_min = 30.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+damping_max = 0.71300006
+scale_over_velocity_min = 0.5
+scale_over_velocity_max = 1.5
+
+[node name="weapon" type="Sprite2D" unique_id=180377593 node_paths=PackedStringArray("icon_node", "particle_launcher_node", "ammo_node")]
+script = ExtResource("1_ieqq4")
+icon_node = NodePath("Polygon2D")
+particle_launcher_node = NodePath("GPUParticles2D")
+ammo_node = NodePath("ammo_manager")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1403249990]
+color = Color(0.10980392, 1, 1, 1)
+texture_scale = Vector2(30, 30)
+polygon = PackedVector2Array(0, 0, 30, 0, 30, 15, 0, 15)
+uv = PackedVector2Array(90.999695, 18.666672)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=684570328]
+emitting = false
+amount = 15
+texture = SubResource("GradientTexture2D_hkymn")
+lifetime = 0.1
+one_shot = true
+trail_enabled = true
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_0daik")
+
+[node name="ammo_manager" parent="." unique_id=520474583 instance=ExtResource("2_b7scl")]
+position = Vector2(13, 4)
+scale = Vector2(0.15, 0.15)
