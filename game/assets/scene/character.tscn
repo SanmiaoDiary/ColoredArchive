@@ -9,13 +9,12 @@
 radius = 11.0
 height = 32.0
 
-[node name="character" type="CharacterBody2D" unique_id=429884725]
+[node name="character" type="CharacterBody2D" unique_id=429884725 node_paths=PackedStringArray("weapon_node")]
 script = ExtResource("1_rhor0")
+weapon_node = NodePath("weapon")
 
 [node name="character texture" type="Sprite2D" parent="." unique_id=550644787]
 texture = ExtResource("1_w4huj")
-
-[node name="weapon" parent="." unique_id=180377593 instance=ExtResource("3_c5c3x")]
 
 [node name="character collision" type="CollisionShape2D" parent="." unique_id=1061451827]
 shape = SubResource("CapsuleShape2D_rhor0")
@@ -23,6 +22,8 @@ shape = SubResource("CapsuleShape2D_rhor0")
 [node name="character selection box" type="Sprite2D" parent="." unique_id=38698859]
 visible = false
 texture = ExtResource("1_x6quy")
+
+[node name="weapon" parent="." unique_id=180377593 instance=ExtResource("3_c5c3x")]
 
 [node name="mouse" type="Area2D" parent="." unique_id=2122578785]
 

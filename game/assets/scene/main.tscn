@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://dy0xbt4c0b4t6" path="res://assets/code/character_manager.gd" id="4_l33ta"]
 [ext_resource type="PackedScene" uid="uid://dypwspmufnr0b" path="res://assets/scene/main_map.tscn" id="5_mqc3k"]
 [ext_resource type="PackedScene" uid="uid://englfd5movtg" path="res://assets/scene/enemy.tscn" id="5_uu0fw"]
+[ext_resource type="Script" uid="uid://c5a6n13vxooay" path="res://assets/code/ammo_manager.gd" id="6_bhk2f"]
 [ext_resource type="Script" uid="uid://b0b7kjiiectpv" path="res://assets/code/gaming_camera_2d.gd" id="6_mqc3k"]
+[ext_resource type="PackedScene" uid="uid://bx1ajh8s32v3a" path="res://assets/scene/ammo.tscn" id="7_l33ta"]
 [ext_resource type="PackedScene" uid="uid://631hs68lqp8t" path="res://assets/scene/mouse.tscn" id="7_mqc3k"]
 [ext_resource type="PackedScene" uid="uid://dgvuf0f7obx11" path="res://assets/scene/test_hud.tscn" id="10_bhk2f"]
 [ext_resource type="PackedScene" uid="uid://b4wemge2jdrcg" path="res://assets/scene/strategic_deployment_setting.tscn" id="10_l33ta"]
@@ -33,12 +35,17 @@ map = NodePath("../map")
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="map" unique_id=558729388]
 navigation_polygon = SubResource("NavigationPolygon_mqc3k")
 
-[node name="character manager" type="Node" parent="." unique_id=719078096 node_paths=PackedStringArray("navigation_region2D")]
+[node name="character manager" type="Node" parent="." unique_id=719078096 node_paths=PackedStringArray("navigation_region2D", "ammo_manager_node")]
 script = ExtResource("4_l33ta")
 navigation_region2D = NodePath("../map/NavigationRegion2D")
+ammo_manager_node = NodePath("../ammo manager")
 
 [node name="enemy" parent="." unique_id=438762262 instance=ExtResource("5_uu0fw")]
 position = Vector2(958, 470)
+
+[node name="ammo manager" type="Node" parent="." unique_id=177799879]
+script = ExtResource("6_bhk2f")
+ammo_scene = ExtResource("7_l33ta")
 
 [node name="mouse" parent="." unique_id=348454240 instance=ExtResource("7_mqc3k")]
 

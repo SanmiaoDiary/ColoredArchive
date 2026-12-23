@@ -7,6 +7,7 @@
 radius = 25.0
 
 [node name="ammo" type="Area2D" unique_id=520474583]
+scale = Vector2(0.15, 0.15)
 script = ExtResource("1_ql45a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455411898]

@@ -16,12 +16,13 @@ draw_center = false
 [sub_resource type="Theme" id="Theme_eetp5"]
 TabContainer/fonts/font = ExtResource("2_t6yfq")
 
-[node name="strategic deployment setting" type="Panel" unique_id=798432300 node_paths=PackedStringArray("reinforcements_template_node", "resupply_template_node", "equipment_template_node", "defensive_template_node", "aggressive_template_node")]
+[node name="strategic deployment setting" type="Panel" unique_id=798432300 node_paths=PackedStringArray("polymorphic_selection_button_node", "reinforcements_template_node", "resupply_template_node", "equipment_template_node", "defensive_template_node", "aggressive_template_node")]
 offset_left = 1920.0
 offset_right = 2320.0
 offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_eetp5")
 script = ExtResource("1_eetp5")
+polymorphic_selection_button_node = NodePath("reinforcements template/Polymorphic Selection Button")
 reinforcements_template_node = NodePath("reinforcements template")
 resupply_template_node = NodePath("resupply template")
 equipment_template_node = NodePath("equipment template")

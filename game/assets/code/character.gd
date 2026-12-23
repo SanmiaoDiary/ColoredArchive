@@ -4,7 +4,9 @@ var all_characters=DataManager.all_characters#从角色管理器里面拿到保�
 var navigation_region2D: NavigationRegion2D#导出一个节点引用
 
 @onready var navigation_agent2D := $NavigationAgent2D#实例化导航节点
-	
+
+@export var weapon_node:Sprite2D#武器节点的引用 
+@onready var ammo_manager_node:Node#弹药管理器的引用
 	
 var mouse_in_character#鼠标是否在角色上
 var class_id:String#定义角色类id
@@ -36,9 +38,11 @@ func _ready() -> void:
 	for i in get_child_count():
 		print("  child[" + str(i) + "] = " + str(get_child(i).name))
 
+	weapon_node.ammo_manager_node = ammo_manager_node#把弹药管理器的节点引用给武器节点
 	$"character texture".texture=load(self.texture)#加载角色贴图
 	await move_ready()#等待移动初始化完成
 	visible=true#显示角色
+	weapon_node.start_fire()#让武器开火
 	
 func _physics_process(delta: float) -> void:
 	state_machine()

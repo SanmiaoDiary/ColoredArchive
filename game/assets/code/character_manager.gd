@@ -8,6 +8,8 @@ var all_characters=DataManager.all_characters#获取所有角色的字典
 
 @export var navigation_region2D:NavigationRegion2D#在检查器里面手动定义NavigationRegion2D节点路径
 
+@export var ammo_manager_node:Node#弹药管理器节点的引用
+
 func _ready() -> void:
 	create_character("ColoredArchive.cat",Vector2(683.0,502.0),Vector2(1.0,1.0))#生成测试角色 之后再根据信号传入的角色id进行角色创建
 
@@ -33,6 +35,7 @@ func create_character(class_id:String,position:Vector2,scale:Vector2):#创建角
 				all_characters[class_id]["speed"],
 				all_characters[class_id]["texture"],
 				navigation_region2D)#给场景节点传递实例化类的参数
+			new_character.ammo_manager_node=ammo_manager_node#把弹药管理器的引用给角色
 			father_node.add_child.call_deferred(new_character)#把场景节点添加到节点树
 			#存入角色字典	
 			if not have_characters.has(class_id):#如果角色字典里面没有这类角色的字典

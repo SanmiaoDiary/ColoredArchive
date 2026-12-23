@@ -52,8 +52,10 @@ var all_weapon = {#储存所有武器信息的字典
 		"type":"assault_rifle",#武器类型 assault_rifle 突击步枪 sniper_rifle 狙击步枪 pistol 手枪
 		"use_ammo":"ColoredArchive.5.56*35mm",#使用的弹药
 		"speed":750,#射速
+		"fire_mode":["semi_automatic","full_automatic","safty"],#射击模式 semi_automatic 半自动 full_automatic 全自动 two_shot 二连发 three_shot 三连发 safty 保险
 		"reload_time":1.5,#装弹时间
 		"magazine_size":30,#弹夹容量
+		"muzzle_position":Vector2(30,4),#枪口位置
 		"icon":"",
 		"texture":"",
 	},
@@ -63,7 +65,7 @@ var all_ammo = {#储存所有弹药信息的字典
 	"ColoredArchive.5.56*35mm":{
 		"class":"live_ammunition",#弹药类型 live_ammunition 实弹 plasma 等离子
 		"damage":30,#伤害
-		"speed":15,#出膛速度
+		"speed":200,#出膛速度
 		"range":300,#射程
 		"texture":"",
 	}
@@ -115,6 +117,7 @@ var all_strategic_deployment = {#保存所有的战略配备的字典
 }
 
 func _ready():
+	#检查语言文件目录是否存在
 	var dir = DirAccess.dir_exists_absolute(language_dir)#打开语言文件目录
 	if dir != null:#如果语言文件目录存在
 		pass

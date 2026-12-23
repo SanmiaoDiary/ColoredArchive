@@ -28,6 +28,7 @@ button_container = NodePath("HBoxContainer")
 layout_mode = 0
 offset_right = 150.0
 offset_bottom = 30.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0daik")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=409659914]

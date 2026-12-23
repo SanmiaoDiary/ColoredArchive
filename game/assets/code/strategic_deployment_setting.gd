@@ -50,7 +50,10 @@ func _ready():
 	size=Vector2(panel_width,window_hight)#初始化面板大小
 
 func _process(delta):
-	pass
+	#如果战略配备面板没有打开而且面板仍然显示就隐藏面板
+	if not strategic_deployment_panel_node_is_open:
+		if visible:
+			hide_panel()
 
 func _on_window_size_changed():#窗口大小改变时重新设置面板的大小
 	if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
@@ -78,24 +81,32 @@ func prevent_open_panel():#禁止打开面板
 
 func show_panel(button_id:String,panel_class:String):#显示面板
 	if not strategic_deployment_panel_node_is_open:#如果战略配备面板没有打开就返回
+		push_error("ColoredArchive.strategic_deployment_setting_panel[ERROR]You cannot open the strategic equipment setting panel when the strategic equipment panel is not open!")#你不能在战略配备面板没有打开的情况下打开战略配备设置面板
 		return
 	else:
-		polymorphic_selection_button_node.create_button(2,["行进","空投"])
-		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
-			tween.kill()
-		panel_type=PanelType.opening#设置面板状态为打开中
-		visible = true#显示面板
-		tween = create_tween()#创建动画
-		tween.tween_property(self,"position",showed_position,0.1)\
-			.set_trans(Tween.TRANS_QUAD)\
-			.set_ease(Tween.EASE_OUT)#设置面板位置为显示位置
-		tween.tween_callback(func(): panel_type=PanelType.open)# 在动画链最后执行设置状态为打开
+		if visible:#如果面板已经打开就返回
+			push_warning("ColoredArchive.strategic_deployment_setting_panel[WARN]You cannot open a panel that has already been opened.")#你不能打开一个已经打开了的面板
+			return
+		else:
+			if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
+				tween.kill()
+
+			polymorphic_selection_button_node.visible = true#显示多态选择按钮
+			await get_tree().process_frame   # 等布局完成
+			await get_tree().process_frame
+			polymorphic_selection_button_node.create_button(2,["行进","空投"])#创建多态选择按钮
+
+			panel_type=PanelType.opening#设置面板状态为打开中
+			visible = true#显示面板
+			tween = create_tween()#创建动画
+			tween.tween_property(self,"position",showed_position,0.1)\
+				.set_trans(Tween.TRANS_QUAD)\
+				.set_ease(Tween.EASE_OUT)#设置面板位置为显示位置
+			tween.tween_callback(func(): panel_type=PanelType.open)# 在动画链最后执行设置状态为打开
 
 
 func hide_panel():#隐藏面板
-	if not strategic_deployment_panel_node_is_open:#如果战略配备面板没有打开
-		return
-	else:
+	if visible:#如果面板已经被打开
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
 		panel_type=PanelType.closing#设置面板状态为关闭中
@@ -104,3 +115,5 @@ func hide_panel():#隐藏面板
 				.set_trans(Tween.TRANS_QUAD)\
 				.set_ease(Tween.EASE_OUT)#设置面板位置为初始位置
 		tween.tween_callback(func(): visible = false;panel_type=PanelType.closed)# 在动画链最后执行隐藏面板和设置状态为关闭
+	else:
+		push_error("ColoredArchive.strategic_deployment_setting_panel[ERROR]You cannot close a panel that has not been opened.")#你不能关闭一个没有打开的面板
