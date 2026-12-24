@@ -41,6 +41,8 @@ func show_all_strategic_deployment():#显示战略配备面板
 	else:
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
+		is_all_strategic_deployment_show = true
+		#先改状态再发信号，防止出现信号不同步的情况
 		strategic_deployment_panel_is_open.emit()#发射战略配备面板被打开的信号
 		visible = true#显示面板
 		tween = create_tween()#创建动画
@@ -48,7 +50,7 @@ func show_all_strategic_deployment():#显示战略配备面板
 		tween.tween_property(self,"position",showed_position,0.1)\
 			.set_trans(Tween.TRANS_QUAD)\
 			.set_ease(Tween.EASE_OUT)
-		is_all_strategic_deployment_show = true
+		
 
 func hide_all_strategic_deployment():#隐藏战略配备面板
 	if is_all_strategic_deployment_show == false:#如果已经隐藏了就什么也不干
@@ -57,13 +59,13 @@ func hide_all_strategic_deployment():#隐藏战略配备面板
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
 		tween = create_tween()#创建动画
+		is_all_strategic_deployment_show = false#设置面板是否显示为false
 		strategic_deployment_panel_is_close.emit()#发射战略配备面板被关闭的信号
 		#播放动画
 		tween.tween_property(self,"position",init_position,0.1)\
 			.set_trans(Tween.TRANS_QUAD)\
 			.set_ease(Tween.EASE_IN)
 		
-		is_all_strategic_deployment_show = false#设置面板是否显示为false
 		tween.tween_callback(func(): visible = false)# 在动画链最后执行隐藏
 	
 func _on_window_size_changed():#窗口大小改变时重新设置面板的大小

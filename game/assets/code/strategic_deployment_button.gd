@@ -34,13 +34,12 @@ class strategic_deployment_buttons extends TextureButton:#控制实例的类
 		showed_position = init_position + Vector2(10,0)#设置按钮运动后的位置
 		icon=load(button_icon)#把图标赋值给变量
 		
-		
-		
 	func _ready() -> void:#实例启动时
 		pressed.connect(_on_pressed)#连接信号到pressed
 		position = init_position#初始化按钮的位置
 		mouse_entered.connect(_on_mouse_entered)#连接信号告诉鼠标节点鼠标这个东西可以点
 		mouse_exited.connect(_on_mouse_exited)#连接信号告诉鼠标节点鼠标这个东西不能点
+		strategic_deployment_panel_node.strategic_deployment_panel_is_open.connect(auto_open_setting_panel)
 		visible = true#显示按钮
 		texture_normal=icon#设置按钮的默认纹理
 		texture_pressed=icon#设置按钮被按下时的纹理
@@ -50,6 +49,12 @@ class strategic_deployment_buttons extends TextureButton:#控制实例的类
 
 	func _process(delta: float) -> void:
 		pass
+
+	func auto_open_setting_panel():#自动打开设置面板
+		if select_mode == true:#如果被选中
+			strategic_deployment_panel_node.button_down(id,strategic_deployment_class)#告诉战略配备按钮应该打开设置面板
+		else:#如果没有被选中
+			return
 
 	func be_selected():#被选中时
 		if select_mode == true:#如果已经显示就什么也不干

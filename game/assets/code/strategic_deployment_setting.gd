@@ -1,6 +1,6 @@
 extends Panel
 
-@export var strategic_deployment_panel_node:Panel #战略配备节点
+@export var strategic_deployment_panel_node:Panel #战略配备面板节点
 @export var polymorphic_selection_button_node:Panel #多态选择按钮节点
 
 @onready var tween:Tween = null#初始化tween
@@ -25,7 +25,7 @@ var panel_type = PanelType.closed #面板的状态
 @export var defensive_template_node:Panel #防御性战略配备模板节点
 @export var aggressive_template_node:Panel #进攻性战略配备模板节点
 
-var strategic_deployment_panel_node_is_open = false #战略配备面板是否打开
+# var strategic_deployment_panel_node_is_open = false #战略配备面板是否打开
 
 enum PanelTamplate{#枚举面板模板
 	reinforcements_template,#增援模板
@@ -37,8 +37,8 @@ enum PanelTamplate{#枚举面板模板
 
 func _ready():
 	#初始化信号连接状态
-	strategic_deployment_panel_node.strategic_deployment_panel_is_open.connect(allow_open_panel)#战略配备面板被打开
-	strategic_deployment_panel_node.strategic_deployment_panel_is_close.connect(prevent_open_panel)#战略配备面板被关闭
+	# strategic_deployment_panel_node.strategic_deployment_panel_is_open.connect(allow_open_panel)#战略配备面板被打开
+	# strategic_deployment_panel_node.strategic_deployment_panel_is_close.connect(prevent_open_panel)#战略配备面板被关闭
 	strategic_deployment_panel_node.strategic_deployment_button_down.connect(show_panel)#战略配备按钮被按下
 	strategic_deployment_panel_node.strategic_deployment_button_cancel_down.connect(hide_panel)#战略配备按钮被取消按下
 	#初始化配置面板
@@ -51,8 +51,8 @@ func _ready():
 
 func _process(delta):
 	#如果战略配备面板没有打开而且面板仍然显示就隐藏面板
-	if not strategic_deployment_panel_node_is_open:
-		if visible:
+	if not strategic_deployment_panel_node.is_all_strategic_deployment_show:
+		if panel_type == PanelType.open or panel_type == PanelType.opening:
 			hide_panel()
 
 func _on_window_size_changed():#窗口大小改变时重新设置面板的大小
@@ -73,18 +73,18 @@ func _on_window_size_changed():#窗口大小改变时重新设置面板的大小
 		position = init_position#设置面板位置为初始位置
 
 
-func allow_open_panel():#允许打开面板
-	strategic_deployment_panel_node_is_open = true#设置战略配备面板为打开状态
+# func allow_open_panel():#允许打开面板
+# 	strategic_deployment_panel_node_is_open = true#设置战略配备面板为打开状态
 
-func prevent_open_panel():#禁止打开面板
-	strategic_deployment_panel_node_is_open = false#设置战略配备面板为关闭状态
+# func prevent_open_panel():#禁止打开面板
+# 	strategic_deployment_panel_node_is_open = false#设置战略配备面板为关闭状态
 
 func show_panel(button_id:String,panel_class:String):#显示面板
-	if not strategic_deployment_panel_node_is_open:#如果战略配备面板没有打开就返回
+	if not strategic_deployment_panel_node.is_all_strategic_deployment_show:#如果战略配备面板没有打开就返回
 		push_error("ColoredArchive.strategic_deployment_setting_panel[ERROR]You cannot open the strategic equipment setting panel when the strategic equipment panel is not open!")#你不能在战略配备面板没有打开的情况下打开战略配备设置面板
 		return
 	else:
-		if visible:#如果面板已经打开就返回
+		if panel_type == PanelType.open or panel_type == PanelType.opening:#如果面板已经打开就返回
 			push_warning("ColoredArchive.strategic_deployment_setting_panel[WARN]You cannot open a panel that has already been opened.")#你不能打开一个已经打开了的面板
 			return
 		else:
@@ -106,7 +106,7 @@ func show_panel(button_id:String,panel_class:String):#显示面板
 
 
 func hide_panel():#隐藏面板
-	if visible:#如果面板已经被打开
+	if panel_type == PanelType.open or panel_type == PanelType.opening:#如果面板已经被打开
 		if tween and tween.is_running():#如果有正在运行的动画就终止它避免重复
 			tween.kill()
 		panel_type=PanelType.closing#设置面板状态为关闭中
